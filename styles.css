@@ -1,0 +1,589 @@
+:root{--accent:#d60b0b;--muted:#000000;--bg:#f7fafc;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.4;margin:0;background:var(--bg);color:#0f1724}
+    a{color:inherit;text-decoration:none}
+    header{background:linear-gradient(90deg,#ffffffcc, #ffffff);backdrop-filter:saturate(120%);border-bottom:1px solid #ffffff}
+    .container{max-width:1180px;margin:0 auto;padding:1rem}
+/* Topbar container */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* pushes utilities to right */
+  height: 100px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  font-family: Arial, sans-serif;
+}
+
+/* LEFT: Brand + Nav */
+.brand-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* space between logo/name and nav */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title .name {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.title .tag {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.navlinks {
+  display: flex;
+  gap: 28px;
+}
+
+.navlinks a {
+  font-weight: 700;
+  text-decoration: none;
+  color: #000;
+  font-size: 0.95rem;
+}
+
+.navlinks a:hover {
+  color: #d71920;
+}
+
+/* RIGHT: Utilities */
+.utilities {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.utilities a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.utilities .icon {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+/* Hamburger */
+.hamburger {
+  width: 22px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+}
+
+.carousel-section {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.carousel-content {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 2rem;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.prev-button,
+.next-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+/* Left arrow */
+.prev-button {
+  left: 15px;
+}
+
+/* Right arrow */
+.next-button {
+  right: 15px;
+}
+
+.why-choose {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.why-choose .container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.why-text {
+  flex: 1;
+}
+
+.why-text h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.why-text h2::after {
+  content: "";
+  display: block;
+  width: 80px;  /* red underline length */
+  height: 3px;
+  background: #e60000; /* Kawasaki red */
+  margin-top: 8px;
+}
+
+.why-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.why-image {
+  flex: 1;
+  position: relative;
+}
+
+.why-image img {
+  width: 100%;
+  border-radius: 8px;
+  opacity: 15; /* faint / faded background look */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+}
+
+/* Grid container */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 5px;
+}
+
+/* Each grid item */
+.grid-item {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  cursor: pointer;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+  transition: 0.3s ease;
+}
+
+.grid-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(50%);
+}
+
+/* Overlay content */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.content h2 {
+  font-size: 24px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.content a {
+  display: inline-block;
+  padding: 10px 25px;
+  margin-top: 10px;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.content a:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* FAQ Section */
+.faq-section {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  background: url('images/faq-bg.jpg') center/cover no-repeat; /* background image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  color: #333;
+}
+
+/* Content Box */
+.faq-content {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  max-width: 700px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.faq-content h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Small image under the title */
+.faq-content .faq-icon {
+  display: block;
+  margin: 10px auto 20px auto;
+  max-width: 100px;
+  height: auto;
+}
+
+/* Divider line */
+.faq-content hr {
+  border: none;
+  border-top: 2px solid #999;
+  margin: 15px 0 25px;
+  width: 100%;
+}
+
+/* Paragraph text */
+.faq-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: #444;
+}
+
+/* Learn More Button */
+.faq-content a {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid #333;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+/* CTA Section */
+.cta-section {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  background: url('images/faded\ bg.jpg') center/cover no-repeat; /* your chosen image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Fade effect overlay */
+.cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.6); /* faded white overlay */
+  z-index: 1;
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  background: #e30613; /* red background */
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 800px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #000; /* black text */
+}
+
+.cta-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  color: #000; /* black text */
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: transparent;
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #fff;
+  color: #e30613;
+}
+
+/* Footer Section */
+.footer {
+  background-color: #ffffff;   /* dark background */
+  color: #000000;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin: 10px;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #e30613; /* Kawasaki red accent */
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-column p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  list-style: none;
+  padding: 0;
+}
+
+.social-links li {
+  margin: 5px 0;
+}
+
+.social-links a {
+  color: #000000;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #e30613; /* hover effect */
+}
+
+/* Bottom copyright bar */
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+/* =========================================
+   Responsive Navbar + Layout Adjustments
+   ========================================= */
+
+/* Tablet view (up to 768px wide) */
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column; /* stack brand + utilities */
+    align-items: flex-start;
+    height: auto;
+    padding: 10px;
+  }
+
+  .brand-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+
+  /* Hide nav by default on mobile */
+  .navlinks {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    background: #fff;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+
+    /* animation */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  /* Show nav when active */
+  .navlinks.active {
+    display: flex;
+    max-height: 500px; /* enough space for links */
+  }
+
+  .navlinks a {
+    padding: 8px 20px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .hamburger {
+    display: block;
+    cursor: pointer;
+  }
+
+  .why-choose .container {
+    flex-direction: column; /* stack text + image */
+    gap: 20px;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr 1fr; /* 2 columns instead of 3 */
+  }
+
+  .footer-container {
+    flex-direction: column; /* stack footer sections */
+    text-align: center;
+    gap: 20px;
+  }
+}
+
+/* Phone view (up to 576px wide) */
+@media (max-width: 576px) {
+  .navlinks {
+    font-size: 0.9rem;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr; /* single column */
+  }
+
+  .cta-content h2 {
+    font-size: 20px; /* smaller heading */
+  }
+
+  .cta-content p {
+    font-size: 16px; /* smaller paragraph */
+  }
+
+  .utilities {
+    gap: 16px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-column {
+    min-width: auto;
+  }
+}
